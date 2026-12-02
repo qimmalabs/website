@@ -7,7 +7,7 @@ index.html               the page (English text lives here too)
 assets/styles.css        all styles: dark by default, light when the device is set to light
 assets/main.js           Arabic/English text, language switch, phone menu, example chat, copy email
 assets/lang.js           picks the language before the page paints (keeps Arabic from flashing in English)
-assets/fonts/            self-hosted Archivo, Noto Kufi Arabic, Inter (SIL Open Font License)
+assets/fonts/            self-hosted Archivo, Noto Kufi Arabic, Inter, and IBM Plex for the Qimma Desk preview (SIL Open Font License)
 assets/favicon.svg       browser tab icon (follows light/dark)
 assets/apple-touch-icon.png
 assets/og-image.png      the preview image when the link is shared (WhatsApp, LinkedIn, etc.)

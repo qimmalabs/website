@@ -35,6 +35,39 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/plex-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/plex-sans-600.woff2") format("woff2");
+  font-weight: 600 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/plex-mono-500.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("fonts/plex-arabic-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("fonts/plex-arabic-600.woff2") format("woff2");
+  font-weight: 600 700;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
 :root {
   --bg: #111827;
   --band: #0D1320;
@@ -56,6 +89,10 @@
 
   --chat-bg: #0B141A;
   --chat-border: #0B141A;
+  --wa-top: #202C33;
+  --wa-name: #E9EDEF;
+  --wa-avatar: #3B4A54;
+  --wa-avatar-text: #E9EDEF;
   --in-bg: #202C33;
   --in-text: #E9EDEF;
   --out-bg: #005C4B;
@@ -95,6 +132,10 @@
 
     --chat-bg: #EFEAE2;
     --chat-border: #DCD6CB;
+    --wa-top: #F0F2F5;
+    --wa-name: #111827;
+    --wa-avatar: #DFE5E7;
+    --wa-avatar-text: #3B4A54;
     --in-bg: #FFFFFF;
     --in-text: #111827;
     --out-bg: #D9FDD3;
@@ -719,25 +760,21 @@ html[lang="ar"] .hero-bar-row { font-size: 13px; letter-spacing: 0; text-transfo
   .milestone { margin-top: 20px; padding-top: 12px; }
 }
 
-/* Qimma Desk */
+/* Qimma Desk: intro, then the product itself (WhatsApp + the dashboard), then three steps */
 
-.desk-grid {
+.desk-intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 40px;
-  align-items: start;
+  gap: 32px;
+  align-items: end;
 }
-.desk-text { display: flex; flex-direction: column; align-items: flex-start; }
 .product-name { font-size: 14px; color: var(--accent-text); }
 .desk-text h2 { margin: 16px 0 0; }
 .desk-text .lead-body { margin-top: 24px; }
 .desk-text .muted { margin-top: 16px; }
+.desk-side { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
 
-.facts {
-  align-self: stretch;
-  margin-block: 32px;
-  border-bottom: 1px solid var(--line);
-}
+.facts { align-self: stretch; border-bottom: 1px solid var(--line); }
 .facts > div {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -748,6 +785,41 @@ html[lang="ar"] .hero-bar-row { font-size: 13px; letter-spacing: 0; text-transfo
 .facts dt { font-size: 14px; color: var(--muted); }
 .facts dd { line-height: 1.5; }
 
+.desk-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  margin-top: 48px;
+}
+
+.stage-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--btn-text);
+  font-family: var(--font-latin);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  font-variation-settings: "wdth" 100;
+}
+
+/* WhatsApp side */
+
+.chat { margin: 0; display: flex; flex-direction: column; min-width: 0; }
 .chat-head {
   display: flex;
   flex-wrap: wrap;
@@ -755,8 +827,6 @@ html[lang="ar"] .hero-bar-row { font-size: 13px; letter-spacing: 0; text-transfo
   align-items: center;
   gap: 12px;
   padding-bottom: 14px;
-  font-size: 14px;
-  color: var(--muted);
 }
 .chat-switch {
   display: flex;
@@ -778,19 +848,49 @@ html[lang="ar"] .hero-bar-row { font-size: 13px; letter-spacing: 0; text-transfo
 .chat-switch [lang="en"] { font-family: var(--font-latin); }
 .chat-switch button[aria-pressed="true"] { background: var(--toggle-on); color: var(--toggle-on-text); }
 
+.wa {
+  border: 1px solid var(--chat-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--chat-bg);
+  font-family: var(--font-latin);
+}
+.wa[lang="ar"] { font-family: var(--font-arabic); }
+
+.wa-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--wa-top);
+}
+.wa-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--wa-avatar);
+  color: var(--wa-avatar-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.wa-who { display: flex; flex-direction: column; line-height: 1.3; }
+.wa-name { font-size: 15px; font-weight: 600; color: var(--wa-name); }
+.wa-phone { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--meta); }
+.wa[dir="rtl"] .wa-phone { text-align: right; }
+
 .chat-body {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 24px 14px;
-  border: 1px solid var(--chat-border);
-  border-radius: 4px;
-  background: var(--chat-bg);
-  font-family: var(--font-latin);
+  padding: 20px 14px 24px;
   font-size: 15px;
   line-height: 1.4;
 }
-.chat-body[lang="ar"] { font-family: var(--font-arabic); line-height: 1.75; }
+.wa[lang="ar"] .chat-body { line-height: 1.75; }
 
 .chat-day {
   align-self: center;
@@ -828,14 +928,397 @@ html[lang="ar"] .hero-bar-row { font-size: 13px; letter-spacing: 0; text-transfo
 }
 .bubble.out .bubble-time { color: var(--meta-out); }
 
+/* Qimma Desk app: a faithful, scaled-down picture of the product's Today screen.
+   Its colours are the product's own, so it follows light and dark like the site. */
+
+.desk-app { margin: 0; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+.app {
+  --a-ground: #0E1524;
+  --a-surface: #141D30;
+  --a-line: #27334E;
+  --a-text: #EEF1F6;
+  --a-muted: #A3ADBE;
+  --a-accent: #6E97FF;
+  --a-ink: #EEF1F6;
+  --a-ink-text: #0E1524;
+  --a-amber: #F5A524;
+  --a-needs: #2A2414;
+  --a-needs-line: #4A3E22;
+  --a-needs-text: #E8C77B;
+  --a-ok: #143A2B;
+  --a-ok-text: #9BE5BA;
+  --a-dot: #3FBF7F;
+  --a-break: #111A2B;
+  --a-active: #0E1524;
+
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--a-line);
+  border-radius: 8px;
+  background: var(--a-ground);
+  color: var(--a-text);
+  font-family: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  cursor: default;
+}
+@media (prefers-color-scheme: light) {
+  .app {
+    --a-ground: #F3F4F6;
+    --a-surface: #FFFFFF;
+    --a-line: #D3D7DE;
+    --a-text: #111827;
+    --a-muted: #555E6C;
+    --a-accent: #2F6BFF;
+    --a-ink: #111827;
+    --a-ink-text: #FFFFFF;
+    --a-needs: #FFF4DC;
+    --a-needs-line: #EDD9A8;
+    --a-needs-text: #6B4E0E;
+    --a-ok: #E2F4E9;
+    --a-ok-text: #17633A;
+    --a-dot: #2E9E62;
+    --a-break: #F7F8FA;
+    --a-active: #F3F4F6;
+  }
+}
+html[lang="ar"] .app {
+  font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+  line-height: 1.6;
+}
+.app b { font-weight: 600; }
+.app .mono {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.app svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+[dir="rtl"] .app .flip-rtl { transform: scaleX(-1); }
+
+.app-side {
+  display: none;
+  flex: 0 0 196px;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px 12px;
+  background: var(--a-surface);
+  border-inline-end: 1px solid var(--a-line);
+}
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 6px;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+html[lang="ar"] .app-logo { font-family: "IBM Plex Sans Arabic", sans-serif; letter-spacing: 0; }
+.app-logo b { font-weight: 700; }
+.app-logo > span > span { color: var(--a-muted); }
+.app .app-ink { stroke: var(--a-text); stroke-width: 3.4; }
+.app .app-peak { stroke: var(--a-accent); stroke-width: 2.6; }
+
+.app-biz {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  border: 1px solid var(--a-line);
+  border-radius: 6px;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.app-biz span { font-size: 11.5px; color: var(--a-muted); }
+
+.app-nav { display: flex; flex-direction: column; gap: 2px; }
+.app-nav > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding-inline: 10px;
+  border-radius: 6px;
+  color: var(--a-muted);
+}
+.app-nav > span > span { flex: 1; }
+.app-nav > .is-on { background: var(--a-active); color: var(--a-text); font-weight: 600; }
+.app-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--a-amber);
+  color: #111827;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.app-status {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+  padding: 12px 10px 0;
+  border-top: 1px solid var(--a-line);
+  font-size: 12px;
+}
+.app-status > span { display: flex; align-items: center; gap: 8px; }
+.app .dot { display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--a-dot); }
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px 14px 20px;
+}
+.app-head { display: flex; flex-direction: column; gap: 2px; }
+.app-date {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--a-muted);
+}
+html[lang="ar"] .app-date { font-family: inherit; font-size: 12px; letter-spacing: 0; }
+.app-title { font-size: 26px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+html[lang="ar"] .app-title { line-height: 1.4; letter-spacing: 0; }
+.app-sum { color: var(--a-muted); }
+
+.app-needs,
+.app-appts {
+  overflow: hidden;
+  border: 1px solid var(--a-line);
+  border-radius: 6px;
+  background: var(--a-surface);
+}
+
+.needs-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--a-needs);
+  border-bottom: 1px solid var(--a-needs-line);
+}
+.needs-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: var(--a-amber);
+  color: #111827;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 18px;
+  font-weight: 500;
+}
+.needs-text { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.35; }
+.needs-text b { font-size: 16px; }
+.needs-text span { font-size: 12.5px; color: var(--a-needs-text); }
+
+.needs-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "who wait" "what what";
+  gap: 6px 16px;
+  align-items: center;
+  padding: 12px 14px;
+  border-top: 1px solid var(--a-line);
+}
+.needs-head + .needs-row { border-top: 0; }
+.needs-row .who { grid-area: who; display: flex; flex-direction: column; line-height: 1.35; }
+.needs-row .what { grid-area: what; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.needs-row .wait { grid-area: wait; display: flex; flex-direction: column; line-height: 1.3; text-align: end; }
+.needs-row .app-btn { grid-area: btn; display: none; }
+.who .mono { font-size: 11.5px; font-weight: 400; color: var(--a-muted); }
+[dir="rtl"] .app .who .mono, [dir="rtl"] .app .wa-phone { text-align: right; }
+.quote { font-size: 14px; }
+.quote[lang="ar"] { font-family: "IBM Plex Sans Arabic", sans-serif; line-height: 1.6; }
+[dir="ltr"] .quote[dir="rtl"] { text-align: left; }
+.why { font-size: 12px; color: var(--a-muted); }
+.wait b { font-family: "IBM Plex Mono", monospace; font-weight: 500; }
+html[lang="ar"] .wait b { font-family: inherit; font-weight: 600; }
+.wait span { font-size: 11.5px; color: var(--a-muted); }
+.app-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding-inline: 14px;
+  border-radius: 6px;
+  background: var(--a-ink);
+  color: var(--a-ink-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.appts-title { padding: 12px 14px; font-size: 16px; font-weight: 600; }
+.appt {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 54px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--a-line);
+}
+.appt .s, .appt .c-with, .appt.cols { display: none; }
+.appt.cols {
+  min-height: 0;
+  padding-block: 8px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--a-muted);
+}
+html[lang="ar"] .appt.cols { font-family: inherit; font-size: 11.5px; letter-spacing: 0; }
+.appt .t { white-space: nowrap; }
+.appt .t b { font-size: 13.5px; }
+.appt .t > span { font-size: 11px; color: var(--a-muted); }
+.appt .c { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.appt .meta {
+  font-size: 11.5px;
+  color: var(--a-muted);
+}
+.appt .meta .mono { font-weight: 400; }
+.appt .meta strong { color: var(--a-text); font-weight: 600; }
+.appt .s { font-size: 12.5px; }
+.appt .w { font-size: 12.5px; color: var(--a-muted); }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding-inline: 8px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.pill.ok { background: var(--a-ok); color: var(--a-ok-text); }
+
+.appt-now {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 14px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+html[lang="ar"] .appt-now { font-family: inherit; font-size: 12px; font-weight: 600; letter-spacing: 0; }
+.appt-now i { flex: 1; border-top: 1.5px solid var(--a-text); }
+.appt-break {
+  padding: 7px 14px;
+  border-top: 1px solid var(--a-line);
+  background: var(--a-break);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11.5px;
+  color: var(--a-muted);
+}
+html[lang="ar"] .appt-break { font-family: inherit; font-size: 12px; }
+
+.appt.is-new {
+  margin: 6px 8px 8px;
+  padding-inline: 8px;
+  border: 2px solid var(--a-accent);
+  border-radius: 6px;
+}
+.new-end { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+
+/* The three steps under the product picture */
+
+.desk-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 48px;
+  margin-top: 40px;
+}
+.desk-steps li {
+  display: flex;
+  gap: 14px;
+  padding-block: 20px 24px;
+  border-top: 1px solid var(--line);
+}
+.desk-steps .marker { margin-top: 2px; }
+.desk-steps h3 { font-size: clamp(1.1875rem, 1.1rem + 0.3vw, 1.3125rem); }
+html[lang="ar"] .desk-steps h3 { font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem); }
+.desk-steps p { margin-top: 8px; font-size: 15px; color: var(--body); }
+
+@media (min-width: 640px) {
+  .app-main { padding: 20px 20px 22px; }
+  .needs-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) auto auto;
+    grid-template-areas: "who what wait btn";
+  }
+  .needs-row .wait { text-align: start; }
+  .needs-row .app-btn { display: inline-flex; }
+  .appt { grid-template-columns: 64px minmax(0, 1.5fr) minmax(0, 1.1fr) auto; }
+  .appt .s, .appt.cols { display: grid; }
+  .appt .s { display: block; }
+}
+
 @media (min-width: 820px) {
-  .desk-grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  .desk-intro {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
     gap: 96px;
   }
   .facts > div { grid-template-columns: 130px minmax(0, 1fr); }
   .facts dd { font-size: 1.0625rem; }
-  .chat-body { padding: 36px 32px; font-size: 17px; }
+  .desk-stage { margin-top: 72px; }
+  .chat { max-width: 480px; }
+  .desk-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 56px; }
+}
+
+@media (min-width: 1100px) {
+  /* Side by side: the dashboard runs under the WhatsApp chat, which overlaps its end edge. */
+  .desk-stage {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 0;
+    align-items: start;
+  }
+  .desk-app {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding-inline-end: 320px;
+  }
+  /* keep the dashboard's content clear of the part the chat covers */
+  .app-main { padding-inline-end: 104px; }
+  .chat {
+    position: relative;
+    z-index: 2;
+    grid-column: 2;
+    grid-row: 1;
+    max-width: none;
+  }
+  .wa { box-shadow: 0 24px 60px rgba(4, 8, 18, 0.45); }
+  .app-side { display: flex; }
+  .appt { grid-template-columns: 70px minmax(0, 1.5fr) minmax(0, 1.2fr) minmax(0, 1fr) auto; }
+  .appt .c-with { display: block; }
+  .appt.cols .c-with { display: block; }
+}
+@media (min-width: 1100px) and (prefers-color-scheme: light) {
+  .wa { box-shadow: 0 24px 60px rgba(17, 24, 39, 0.14); }
 }
 
 /* About */

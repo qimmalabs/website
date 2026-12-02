@@ -218,39 +218,150 @@
   </section>
 
   <section class="section band" id="desk" aria-labelledby="desk-h">
-    <div class="container desk-grid">
-      <div class="desk-text">
-        <p class="product-name" data-i18n="desk.name">Qimma Desk · our product</p>
-        <h2 id="desk-h" data-i18n="desk.title">A receptionist that never sleeps.</h2>
-        <p class="lead-body" data-i18n="desk.body">Your customers ask about prices and opening hours, book, reschedule and cancel in Arabic or English, at any hour. Bookings go straight into your schedule, and anything that needs a person is passed to your team.</p>
-        <p class="muted" data-i18n="desk.suits">It suits clinics, salons, gyms, restaurants, shops and any business that takes bookings.</p>
-        <dl class="facts">
-          <div><dt data-i18n="f1.k">Languages</dt><dd data-i18n="f1.v">Arabic, Jordanian dialect and English</dd></div>
-          <div><dt data-i18n="f2.k">Runs on</dt><dd data-i18n="f2.v">WhatsApp Business</dd></div>
-          <div><dt data-i18n="f3.k">Hosting</dt><dd data-i18n="f3.v">Hosted for you, or self-hosted for larger organisations</dd></div>
-        </dl>
-        <a class="btn btn-primary" href="#contact" data-i18n="cta">Book a free call</a>
+    <div class="container">
+      <div class="desk-intro">
+        <div class="desk-text">
+          <p class="product-name" data-i18n="desk.name">Qimma Desk · our product</p>
+          <h2 id="desk-h" data-i18n="desk.title">A receptionist that never sleeps.</h2>
+          <p class="lead-body" data-i18n="desk.body">Your customers ask about prices and opening hours, book, reschedule and cancel in Arabic or English, at any hour. Bookings go straight into your schedule, and anything that needs a person is passed to your team.</p>
+          <p class="muted" data-i18n="desk.suits">It suits clinics, salons, gyms, restaurants, shops and any business that takes bookings.</p>
+        </div>
+        <div class="desk-side">
+          <dl class="facts">
+            <div><dt data-i18n="f1.k">Languages</dt><dd data-i18n="f1.v">Arabic, Jordanian dialect and English</dd></div>
+            <div><dt data-i18n="f2.k">Runs on</dt><dd data-i18n="f2.v">WhatsApp Business</dd></div>
+            <div><dt data-i18n="f3.k">Hosting</dt><dd data-i18n="f3.v">Hosted for you, or self-hosted for larger organisations</dd></div>
+          </dl>
+          <a class="btn btn-primary" href="#contact" data-i18n="cta">Book a free call</a>
+        </div>
       </div>
 
-      <figure class="chat">
-        <figcaption class="chat-head">
-          <span data-i18n="chat.label">Example conversation</span>
-          <span class="chat-switch" role="group" aria-label="Conversation language" data-i18n-aria="chat.langLabel">
-            <button type="button" lang="ar" data-chat-lang="ar" aria-pressed="false">العربية</button>
-            <button type="button" lang="en" data-chat-lang="en" aria-pressed="true">English</button>
-          </span>
-        </figcaption>
-        <div class="chat-body" lang="en" dir="ltr">
-          <p class="chat-day" data-chat="day">Wednesday</p>
-          <div class="bubble in"><span data-chat="m1">Hi, can I book on Thursday at 5?</span><span class="bubble-time" data-chat="t1">9:40 PM</span></div>
-          <div class="bubble out"><span data-chat="m2">Thursday at 5:00 PM is free. Shall I book it under your name?</span><span class="bubble-time" data-chat="t2">9:40 PM</span></div>
-          <div class="bubble in"><span data-chat="m3">Yes please</span><span class="bubble-time" data-chat="t3">9:41 PM</span></div>
-          <div class="bubble out"><span data-chat="m4">Booked. I’ll remind you the day before.</span><span class="bubble-time" data-chat="t4">9:41 PM</span></div>
-        </div>
-      </figure>
+      <div class="desk-stage">
+
+        <!-- 1 · The customer's side: WhatsApp -->
+        <figure class="chat">
+          <figcaption class="chat-head">
+            <span class="stage-label"><span class="marker" aria-hidden="true">1</span><span data-i18n="stage.chat">Example chat on WhatsApp</span></span>
+            <span class="chat-switch" role="group" aria-label="Conversation language" data-i18n-aria="chat.langLabel">
+              <button type="button" lang="ar" data-chat-lang="ar" aria-pressed="false">العربية</button>
+              <button type="button" lang="en" data-chat-lang="en" aria-pressed="true">English</button>
+            </span>
+          </figcaption>
+          <div class="wa" lang="en" dir="ltr">
+            <div class="wa-top">
+              <span class="wa-avatar" aria-hidden="true" data-chat="initials">NA</span>
+              <span class="wa-who">
+                <span class="wa-name" data-chat="name">Noor Awad</span>
+                <span class="wa-phone" dir="ltr">+962 79 XXX 5531</span>
+              </span>
+            </div>
+            <div class="chat-body">
+              <p class="chat-day" data-chat="day">Wednesday</p>
+              <div class="bubble in"><span data-chat="m1">Hi, can I book on Thursday at 5?</span><span class="bubble-time" data-chat="t1">9:40 PM</span></div>
+              <div class="bubble out"><span data-chat="m2">Thursday at 5:00 PM is free. Shall I book it under your name?</span><span class="bubble-time" data-chat="t2">9:40 PM</span></div>
+              <div class="bubble in"><span data-chat="m3">Yes please</span><span class="bubble-time" data-chat="t3">9:41 PM</span></div>
+              <div class="bubble out"><span data-chat="m4">Booked. I’ll remind you the day before.</span><span class="bubble-time" data-chat="t4">9:41 PM</span></div>
+            </div>
+          </div>
+        </figure>
+
+        <!-- 2 + 3 · The team's side: the Qimma Desk "Today" screen (a picture of the product, not working controls) -->
+        <figure class="desk-app">
+          <figcaption class="stage-label"><span data-i18n="stage.app">Qimma Desk · what your team sees the next morning</span></figcaption>
+          <div class="app" aria-hidden="true">
+            <div class="app-side">
+              <span class="app-logo">
+                <svg viewBox="0 0 64 40" width="34" height="21" fill="none"><path class="app-ink" d="M14 7L4 20l10 13"/><path class="app-ink" d="M50 7l10 13-10 13"/><path class="app-peak" d="M18 30l6.5-11 4.5 6 5.5-13 5 9.5 3-5L49 30"/></svg>
+                <span><b data-i18n="app.brand1">Qimma</b> <span data-i18n="app.brand2">Desk</span></span>
+              </span>
+              <span class="app-biz"><b data-i18n="app.biz">Qimma Dental (demo)</b><span data-i18n="app.loc">Amman · GMT+3</span></span>
+              <span class="app-nav">
+                <span class="is-on"><svg viewBox="0 0 24 24" width="17" height="17"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span data-i18n="app.nav1">Today</span></span>
+                <span><svg viewBox="0 0 24 24" width="17" height="17"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h3M7.5 17h3M13.5 14h3"/></svg><span data-i18n="app.nav2">Bookings</span></span>
+                <span><svg class="flip-rtl" viewBox="0 0 24 24" width="17" height="17"><path d="M4 5h16v11H9.5L4 20z"/></svg><span data-i18n="app.nav3">Conversations</span><i class="app-badge">2</i></span>
+                <span><svg viewBox="0 0 24 24" width="17" height="17"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span data-i18n="app.nav4">Settings</span></span>
+              </span>
+              <span class="app-status">
+                <span><i class="dot ok"></i><span data-i18n="app.wa">WhatsApp connected</span></span>
+                <span><i class="dot ok"></i><span data-i18n="app.bot">Assistant is replying</span></span>
+              </span>
+            </div>
+
+            <div class="app-main">
+              <div class="app-head">
+                <span class="app-date" data-i18n="app.date">Thursday 19 November · 11:48 AM</span>
+                <span class="app-title" data-i18n="app.title">Today</span>
+                <span class="app-sum" data-i18n="app.sum">14 bookings · 9 still to come</span>
+              </div>
+
+              <div class="app-needs">
+                <div class="needs-head">
+                  <span class="needs-count">2</span>
+                  <span class="needs-text"><b data-i18n="app.needs">Needs you</b><span data-i18n="app.needsSub">The assistant handed these chats to a person and is waiting.</span></span>
+                  <span class="marker" aria-hidden="true">3</span>
+                </div>
+                <div class="needs-row">
+                  <span class="who"><b data-i18n="n1.name">Bashar Qudah</b><span class="mono" dir="ltr">+962 79 XXX 6625</span></span>
+                  <span class="what"><span class="quote" lang="ar" dir="rtl">«عندي وجع قوي بسني»</span><span class="why" data-i18n="n1.why">Urgent: severe tooth pain · the assistant told him the team will contact him now</span></span>
+                  <span class="wait"><b data-i18n="n1.wait">6 min</b><span data-i18n="app.waiting">waiting</span></span>
+                  <span class="app-btn" data-i18n="app.take">Take over</span>
+                </div>
+                <div class="needs-row">
+                  <span class="who"><b data-i18n="n2.name">Dima Rawashdeh</b><span class="mono" dir="ltr">+962 78 XXX 0457</span></span>
+                  <span class="what"><span class="quote" data-i18n="n2.q">“Can I pay for braces in monthly instalments?”</span><span class="why" data-i18n="n2.why">Not covered by your knowledge base</span></span>
+                  <span class="wait"><b data-i18n="n2.wait">22 min</b><span data-i18n="app.waiting">waiting</span></span>
+                  <span class="app-btn" data-i18n="app.take">Take over</span>
+                </div>
+              </div>
+
+              <div class="app-appts">
+                <div class="appts-title" data-i18n="app.appts">Appointments</div>
+                <div class="appt cols">
+                  <span data-i18n="col.time">Time</span><span data-i18n="col.cust">Customer</span><span data-i18n="col.svc">Service</span><span class="c-with" data-i18n="col.with">With</span><span data-i18n="col.status">Status</span>
+                </div>
+                <div class="appt">
+                  <span class="t"><b class="mono">11:00</b> <span data-i18n="ap.am">AM</span></span>
+                  <span class="c"><b data-i18n="r1.name">Yazan Odeh</b><span class="meta"><span class="mono" dir="ltr">+962 79 XXX 3307</span> · <strong data-i18n="r1.meta">in the chair now</strong></span></span>
+                  <span class="s" data-i18n="svc.white">Teeth whitening</span>
+                  <span class="w c-with" data-i18n="st.lina">Dr. Lina Haddad</span>
+                  <span><span class="pill ok"><i class="dot ok"></i><span data-i18n="pill.ok">Confirmed</span></span></span>
+                </div>
+                <div class="appt-now"><span data-i18n="app.now">Now 11:48</span><i></i></div>
+                <div class="appt">
+                  <span class="t"><b class="mono">12:00</b> <span data-i18n="ap.pm">PM</span></span>
+                  <span class="c"><b data-i18n="r2.name">Dana Qasem</b><span class="meta"><span class="mono" dir="ltr">+962 77 XXX 9182</span></span></span>
+                  <span class="s" data-i18n="svc.braces">Braces consultation</span>
+                  <span class="w c-with" data-i18n="st.omar">Dr. Omar Khalil</span>
+                  <span><span class="pill ok"><i class="dot ok"></i><span data-i18n="pill.ok">Confirmed</span></span></span>
+                </div>
+                <div class="appt">
+                  <span class="t"><b class="mono">12:30</b> <span data-i18n="ap.pm">PM</span></span>
+                  <span class="c"><b data-i18n="r3.name">Mohammad Abu Hamdan</b><span class="meta"><span class="mono" dir="ltr">+962 79 XXX 4058</span> · <span data-i18n="meta.bot">booked by assistant</span></span></span>
+                  <span class="s" data-i18n="svc.filling">Filling</span>
+                  <span class="w c-with" data-i18n="st.lina">Dr. Lina Haddad</span>
+                  <span><span class="pill ok"><i class="dot ok"></i><span data-i18n="pill.ok">Confirmed</span></span></span>
+                </div>
+                <div class="appt-break" data-i18n="app.break">1:00 – 3:00 PM · Midday break, clinic closed</div>
+                <div class="appt is-new">
+                  <span class="t"><b class="mono">5:00</b> <span data-i18n="ap.pm">PM</span></span>
+                  <span class="c"><b data-i18n="r4.name">Noor Awad</b><span class="meta"><span class="mono" dir="ltr">+962 79 XXX 5531</span> · <span data-i18n="meta.bot">booked by assistant</span></span></span>
+                  <span class="s" data-i18n="svc.check">Check-up and cleaning</span>
+                  <span class="w c-with" data-i18n="st.sara">Sara</span>
+                  <span class="new-end"><span class="pill ok"><i class="dot ok"></i><span data-i18n="pill.ok">Confirmed</span></span><span class="marker">2</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </div>
+
+      <ol class="desk-steps">
+        <li><span class="marker" aria-hidden="true">1</span><div><h3 data-i18n="ds1.t">Your customer books on WhatsApp</h3><p data-i18n="ds1.b">In Arabic or English, at any hour, without waiting for someone to pick up.</p></div></li>
+        <li><span class="marker" aria-hidden="true">2</span><div><h3 data-i18n="ds2.t">It lands in your schedule</h3><p data-i18n="ds2.b">Marked as booked by the assistant, next to the bookings your team made.</p></div></li>
+        <li><span class="marker" aria-hidden="true">3</span><div><h3 data-i18n="ds3.t">Your team handles the rest</h3><p data-i18n="ds3.b">Anything that needs a person waits under “Needs you”, with the reason and how long they have waited.</p></div></li>
+      </ol>
     </div>
   </section>
-
   <section class="section" id="about" aria-labelledby="about-h">
     <div class="container">
       <div class="about-grid">

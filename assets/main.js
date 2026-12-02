@@ -53,6 +53,27 @@
       'f3.k': 'Hosting', 'f3.v': 'Hosted for you, or self-hosted for larger organisations',
       'chat.label': 'Example conversation',
       'chat.langLabel': 'Conversation language',
+      'stage.chat': 'Example chat on WhatsApp',
+      'stage.app': 'Qimma Desk · what your team sees the next morning',
+      'app.brand1': 'Qimma', 'app.brand2': 'Desk',
+      'app.biz': 'Qimma Dental (demo)', 'app.loc': 'Amman · GMT+3',
+      'app.nav1': 'Today', 'app.nav2': 'Bookings', 'app.nav3': 'Conversations', 'app.nav4': 'Settings',
+      'app.wa': 'WhatsApp connected', 'app.bot': 'Assistant is replying',
+      'app.date': 'Thursday 19 November · 11:48 AM', 'app.title': 'Today', 'app.sum': '14 bookings · 9 still to come',
+      'app.needs': 'Needs you', 'app.needsSub': 'The assistant handed these chats to a person and is waiting.',
+      'n1.name': 'Bashar Qudah', 'n1.why': 'Urgent: severe tooth pain · the assistant told him the team will contact him now', 'n1.wait': '6 min',
+      'n2.name': 'Dima Rawashdeh', 'n2.q': '“Can I pay for braces in monthly instalments?”', 'n2.why': 'Not covered by your knowledge base', 'n2.wait': '22 min',
+      'app.waiting': 'waiting', 'app.take': 'Take over', 'app.appts': 'Appointments',
+      'col.time': 'Time', 'col.cust': 'Customer', 'col.svc': 'Service', 'col.with': 'With', 'col.status': 'Status',
+      'ap.am': 'AM', 'ap.pm': 'PM',
+      'r1.name': 'Yazan Odeh', 'r1.meta': 'in the chair now', 'r2.name': 'Dana Qasem', 'r3.name': 'Mohammad Abu Hamdan', 'r4.name': 'Noor Awad',
+      'meta.bot': 'booked by assistant',
+      'svc.white': 'Teeth whitening', 'svc.braces': 'Braces consultation', 'svc.filling': 'Filling', 'svc.check': 'Check-up and cleaning',
+      'st.lina': 'Dr. Lina Haddad', 'st.omar': 'Dr. Omar Khalil', 'st.sara': 'Sara',
+      'pill.ok': 'Confirmed', 'app.now': 'Now 11:48', 'app.break': '1:00 – 3:00 PM · Midday break, clinic closed',
+      'ds1.t': 'Your customer books on WhatsApp', 'ds1.b': 'In Arabic or English, at any hour, without waiting for someone to pick up.',
+      'ds2.t': 'It lands in your schedule', 'ds2.b': 'Marked as booked by the assistant, next to the bookings your team made.',
+      'ds3.t': 'Your team handles the rest', 'ds3.b': 'Anything that needs a person waits under “Needs you”, with the reason and how long they have waited.',
       'about.title': 'An engineering studio, founded in Amman.',
       'about.body': 'Qimma Labs was founded by Aram Alhaddad (آرام الحداد), a full-stack engineer with more than five years of experience building web platforms, back-end systems and databases that organisations in Jordan rely on every day. Every project has one point of contact from the first call to launch, clear updates along the way, and no surprises on the invoice.',
       'about.human': 'Before software, Aram trained as a pianist, and he still teaches. Both reward the same habits: practice, patience and getting the details right.',
@@ -116,6 +137,27 @@
       'f3.k': 'الاستضافة', 'f3.v': 'نستضيفه لك، أو استضافة ذاتية للمؤسسات الأكبر',
       'chat.label': 'محادثة توضيحية',
       'chat.langLabel': 'لغة المحادثة',
+      'stage.chat': 'محادثة توضيحية على واتساب',
+      'stage.app': 'قمّة ديسك · ما يراه فريقك صباح اليوم التالي',
+      'app.brand1': 'قمّة', 'app.brand2': 'ديسك',
+      'app.biz': 'عيادة قمّة للأسنان (تجريبي)', 'app.loc': 'عمّان · GMT+3',
+      'app.nav1': 'اليوم', 'app.nav2': 'الحجوزات', 'app.nav3': 'المحادثات', 'app.nav4': 'الإعدادات',
+      'app.wa': 'واتساب متصل', 'app.bot': 'المساعد يرد الآن',
+      'app.date': 'الخميس 19 تشرين الثاني · 11:48 ص', 'app.title': 'اليوم', 'app.sum': '14 حجزاً · 9 متبقية',
+      'app.needs': 'بحاجة إليك', 'app.needsSub': 'سلّم المساعد هذه المحادثات لأحد أفراد الفريق، وهو بانتظاركم.',
+      'n1.name': 'بشار القضاة', 'n1.why': 'عاجل: ألم شديد في السن · أخبره المساعد أن الفريق سيتواصل معه حالاً', 'n1.wait': '6 دقائق',
+      'n2.name': 'ديمة الرواشدة', 'n2.q': '«بقدر أقسّط التقويم على أشهر؟»', 'n2.why': 'السؤال غير موجود في قاعدة المعرفة', 'n2.wait': '22 دقيقة',
+      'app.waiting': 'بالانتظار', 'app.take': 'استلام المحادثة', 'app.appts': 'المواعيد',
+      'col.time': 'الوقت', 'col.cust': 'العميل', 'col.svc': 'الخدمة', 'col.with': 'مع', 'col.status': 'الحالة',
+      'ap.am': 'ص', 'ap.pm': 'م',
+      'r1.name': 'يزن عودة', 'r1.meta': 'على الكرسي الآن', 'r2.name': 'دانا قاسم', 'r3.name': 'محمد أبو حمدان', 'r4.name': 'نور عوض',
+      'meta.bot': 'حجزه المساعد',
+      'svc.white': 'تبييض الأسنان', 'svc.braces': 'استشارة تقويم', 'svc.filling': 'حشوة', 'svc.check': 'فحص وتنظيف',
+      'st.lina': 'د. لينا حداد', 'st.omar': 'د. عمر خليل', 'st.sara': 'سارة',
+      'pill.ok': 'مؤكد', 'app.now': 'الآن 11:48', 'app.break': '1:00 – 3:00 م · استراحة الظهر، العيادة مغلقة',
+      'ds1.t': 'عميلك يحجز على واتساب', 'ds1.b': 'بالعربية أو الإنجليزية، في أي ساعة، دون أن ينتظر أحداً ليرد.',
+      'ds2.t': 'يظهر الحجز في جدولك', 'ds2.b': 'مُعلَّماً بأن المساعد حجزه، إلى جانب الحجوزات التي سجّلها فريقك.',
+      'ds3.t': 'فريقك يتولّى الباقي', 'ds3.b': 'كل ما يحتاج إلى شخص ينتظركم تحت «بحاجة إليك»، مع السبب ومدة الانتظار.',
       'about.title': 'استوديو برمجي، تأسّس في عمّان.',
       'about.body': 'أسّس قمّة لابز آرام الحداد، مهندس برمجيات متكامل (Full-stack) بخبرة تزيد على خمس سنوات في بناء منصات الويب والأنظمة الخلفية وقواعد البيانات التي تعتمد عليها مؤسسات في الأردن كل يوم. لكل مشروع جهة تواصل واحدة من أول مكالمة حتى الإطلاق، وتحديثات واضحة طوال الطريق، ولا مفاجآت في الفاتورة.',
       'about.human': 'قبل البرمجة، درس آرام العزف على البيانو، وما زال يدرّسه. وكلاهما يكافئ العادات نفسها: التمرين والصبر وإتقان التفاصيل.',
@@ -138,6 +180,7 @@
   var CHAT = {
     en: {
       day: 'Wednesday',
+      initials: 'NA', name: 'Noor Awad',
       m1: 'Hi, can I book on Thursday at 5?', t1: '9:40 PM',
       m2: 'Thursday at 5:00 PM is free. Shall I book it under your name?', t2: '9:40 PM',
       m3: 'Yes please', t3: '9:41 PM',
@@ -145,6 +188,7 @@
     },
     ar: {
       day: 'الأربعاء',
+      initials: 'ن', name: 'نور عوض',
       m1: 'مرحبا، بقدر أحجز يوم الخميس الساعة ٥؟', t1: '٩:٤٠ م',
       m2: 'الخميس الساعة ٥:٠٠ مساءً متاح. هل أؤكد الحجز باسمك؟', t2: '٩:٤٠ م',
       m3: 'أكيد، لو سمحت', t3: '٩:٤١ م',
@@ -161,7 +205,7 @@
 
   /* ---------- Example chat ---------- */
 
-  var chatBody = document.querySelector('.chat-body');
+  var chatBody = document.querySelector('.wa');
 
   function setChatLang(chatLang) {
     if (!chatBody) return;
