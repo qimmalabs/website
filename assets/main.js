@@ -88,6 +88,13 @@
       'copied.msg': 'Email address copied',
       'whatsapp': 'Message us on WhatsApp',
       'follow': 'Follow us',
+      'privacy.title': 'Privacy policy · Qimma Labs',
+      'privacy.desc': 'How Qimma Labs and Qimma Desk collect, use and protect personal data.',
+      'terms.title': 'Terms of use · Qimma Labs',
+      'terms.desc': 'The terms for using qimmalabs.com and Qimma Desk.',
+      'foot.legal': 'Legal',
+      'foot.privacy': 'Privacy policy',
+      'foot.terms': 'Terms of use',
       'foot.left': '© 2026 Qimma Labs, Amman',
       'foot.right': 'Qimma (قمّة) is Arabic for summit.'
     },
@@ -172,6 +179,13 @@
       'copied.msg': 'تم نسخ البريد الإلكتروني',
       'whatsapp': 'راسلنا على واتساب',
       'follow': 'تابعنا',
+      'privacy.title': 'سياسة الخصوصية · قمّة لابز',
+      'privacy.desc': 'كيف تجمع قمّة لابز وقمّة ديسك البيانات الشخصية وتستخدمها وتحميها.',
+      'terms.title': 'شروط الاستخدام · قمّة لابز',
+      'terms.desc': 'شروط استخدام موقع qimmalabs.com وقمّة ديسك.',
+      'foot.legal': 'معلومات قانونية',
+      'foot.privacy': 'سياسة الخصوصية',
+      'foot.terms': 'شروط الاستخدام',
       'foot.left': '© ٢٠٢٦ قمّة لابز، عمّان',
       'foot.right': 'اسمنا «قمّة»، وهي بالإنجليزية Summit.'
     }
